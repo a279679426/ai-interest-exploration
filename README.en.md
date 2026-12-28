@@ -1,6 +1,8 @@
 # Seven Days of Interest Exploration
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/ai-interest-exploration.html)
+
+## How can I explore a new interest with a seven-day AI-assisted learning plan?
 
 Turn a vague interest into seven small experiments. Each day separates what you do, where AI helps and which result to keep.
 

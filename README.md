@@ -1,6 +1,8 @@
 # 七天兴趣探索计划
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [项目详情](https://a279679426.github.io/ai-interest-exploration.html)
+
+## 想学新东西但没方向，怎么让 AI 帮我试学七天？
 
 把「想学点东西」拆成七天小任务。每日页面分别写明自己做什么、AI 帮什么，以及哪些成果值得留下。
 
