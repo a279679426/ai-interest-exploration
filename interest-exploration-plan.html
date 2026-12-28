@@ -1,0 +1,90 @@
+<style>
+  #interest-plan { color: var(--foreground); }
+  #interest-plan .ip-heading { padding-right: 96px; }
+  #interest-plan .ip-route { display: grid; grid-template-columns: 1fr 2.2fr 1.3fr; gap: 18px; margin: 20px 0; }
+  #interest-plan .ip-phase { display: grid; align-content: start; gap: 10px; }
+  #interest-plan .ip-phase-label { color: var(--muted-foreground); }
+  #interest-plan .ip-track { height: 4px; background: var(--muted); }
+  #interest-plan .ip-track.is-current { background: var(--viz-series-1); }
+  #interest-plan .ip-detail { margin: 20px 0; }
+  #interest-plan .ip-lanes { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 15px 18px; margin: 20px 0; }
+  #interest-plan .ip-role { color: var(--muted-foreground); }
+  #interest-plan .ip-storage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  #interest-plan .ip-storage span { display: block; margin-top: 6px; color: var(--muted-foreground); }
+  @media(max-width: 520px) {
+    #interest-plan .ip-route { grid-template-columns: 1fr; gap: 16px; }
+    #interest-plan .ip-storage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #interest-plan .ip-lanes { grid-template-columns: 62px minmax(0, 1fr); gap: 14px 10px; }
+  }
+</style>
+<section id="interest-plan" aria-label="7 天兴趣探索计划，选择日期查看她、AI 和知识库的分工">
+  <div class="ip-heading"><h2>7 天，找到下一件想继续的事</h2><span class="text-small text-muted">建议节奏 · 共约 150 分钟 · 可按她的时间延长</span></div>
+  <div class="ip-route" aria-label="探索阶段与日期">
+    <div class="ip-phase">
+      <span class="ip-phase-label">01 发现线索</span><div class="ip-track is-current" data-phase="0"></div>
+      <div class="viz-row"><button class="btn" type="button" data-day="0" aria-pressed="true">D1 选方向</button></div>
+    </div>
+    <div class="ip-phase">
+      <span class="ip-phase-label">02 亲自试试</span><div class="ip-track" data-phase="1"></div>
+      <div class="viz-row"><button class="btn" type="button" data-day="1" aria-pressed="false">D2 体验 A</button><button class="btn" type="button" data-day="2" aria-pressed="false">D3 体验 B</button><button class="btn" type="button" data-day="3" aria-pressed="false">D4 体验 C</button></div>
+    </div>
+    <div class="ip-phase">
+      <span class="ip-phase-label">03 回看与选择</span><div class="ip-track" data-phase="2"></div>
+      <div class="viz-row"><button class="btn" type="button" data-day="4" aria-pressed="false">D5 对照</button><button class="btn" type="button" data-day="5" aria-pressed="false">D6 重试</button><button class="btn" type="button" data-day="6" aria-pressed="false">D7 回顾</button></div>
+    </div>
+  </div>
+  <hr>
+  <div class="ip-detail" aria-live="polite" aria-atomic="true">
+    <div class="viz-row"><h3 id="ip-title">第 1 天 · 从最近的好奇开始</h3><span class="viz-badge" id="ip-duration">20 分钟</span></div>
+    <div class="ip-lanes">
+      <span class="ip-role">她来做</span><span id="ip-person">聊最近想学、羡慕或好奇的事，选三个想试的方向。</span>
+      <span class="ip-role">AI 帮忙</span><span id="ip-ai">把她的线索拆成小任务：要做什么、多久、留下什么。</span>
+      <span class="ip-role">存进库</span><span id="ip-save">好奇清单：方向、原因、一个最小体验。</span>
+      <span class="ip-role">你参与</span><span id="ip-host">陪她聊一聊，建好第一个入口，示范怎么保存。</span>
+    </div>
+    <span class="text-small text-muted" id="ip-evidence">当天结果：她知道下一次想尝试哪件小事。</span>
+  </div>
+  <hr>
+  <h3>她的知识库，从四个入口开始</h3>
+  <div class="ip-storage" aria-label="知识库内容流转">
+    <div>开始这里<span class="text-small">今天只做一步</span></div>
+    <div>好奇清单<span class="text-small">想试什么、为什么</span></div>
+    <div>体验记录<span class="text-small">成果＋真实感受</span></div>
+    <div>每周回顾<span class="text-small">继续／调整／暂放</span></div>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('interest-plan');
+  const days = [
+    {title:'第 1 天 · 从最近的好奇开始',duration:20,phase:0,person:'聊最近想学、羡慕或好奇的事，选三个想试的方向。',ai:'把她的线索拆成小任务：要做什么、多久、留下什么。',save:'好奇清单：方向、原因、一个最小体验。',host:'陪她聊一聊，建好第一个入口，示范怎么保存。',evidence:'当天结果：她知道下一次想尝试哪件小事。'},
+    {title:'第 2 天 · 第一次亲自体验',duration:25,phase:1,person:'完成任务 A，用约 5 分钟记下想继续和想停止的环节。',ai:'给起步提示；卡住时帮助她完成最小的一步。',save:'体验卡 A：做了什么、真实感受、成果、AI 帮助。',host:'按需帮她解决第一次使用时的困难。',evidence:'任务示例：拍三张校园照片，排成小故事；方向待她选择。'},
+    {title:'第 3 天 · 换一种活动方式',duration:25,phase:1,person:'完成任务 B，关注具体活动是否让自己有兴趣。',ai:'拆解步骤，围绕她的实际过程提问。',save:'体验卡 B：投入过程、精力变化、是否愿意再试。',host:'按需提供支持，按她的节奏进行。',evidence:'任务示例：把熟悉的一件事讲成 60 秒录音；方向待她选择。'},
+    {title:'第 4 天 · 再增加一次真实体验',duration:25,phase:1,person:'完成任务 C，留下作品或具体经历。',ai:'陪练或检查，帮助她表达自己的感受。',save:'体验卡 C：成果、喜欢的环节、受阻原因。',host:'按需提供支持，按她的节奏进行。',evidence:'任务示例：做一张虚构社团活动海报；方向待她选择。'},
+    {title:'第 5 天 · 对照三次经历',duration:10,phase:2,person:'回看哪些环节想再做一次，以及想继续的原因。',ai:'引用体验卡整理差异，标出仍不确定的判断。',save:'一条暂时判断，以及支持它的具体经历。',host:'有疑问时一起看原记录。',evidence:'判断依据：愿意再尝试的理由与行为；不能只看作品好坏。'},
+    {title:'第 6 天 · 再试一次，看看感觉',duration:25,phase:2,person:'重试想继续的方向；也可调整受阻任务或换一个方向。',ai:'设计相近的小任务，按实际情况缩小难度。',save:'第二次体验卡，与第一次对照。',host:'必要时帮她调整任务。',evidence:'观察：换一个相近任务后，她是否仍有继续探索的意愿。'},
+    {title:'第 7 天 · 选择下周的一小步',duration:20,phase:2,person:'说清愿意继续什么、暂放什么，以及原因。',ai:'整理周回顾，每个判断链接到具体记录。',save:'周回顾＋一个下一步；保留不确定项。',host:'一起回顾，并听她说知识库哪里有用、哪里麻烦。',evidence:'本轮结果：一个值得继续试的方向；也允许暂时没有结论。'}
+  ];
+  function apply(day) {
+    const index = Number.isInteger(day) && day >= 0 && day < days.length ? day : 0;
+    const data = days[index];
+    for (const key of ['title','person','ai','save','host','evidence']) root.querySelector('#ip-' + key).textContent = data[key];
+    root.querySelector('#ip-duration').textContent = data.duration + ' 分钟';
+    root.querySelectorAll('[data-day]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.day) === index)));
+    root.querySelectorAll('[data-phase]').forEach(track => track.classList.toggle('is-current', Number(track.dataset.phase) === data.phase));
+  }
+  root.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
+    const day = Number(button.dataset.day);
+    apply(day);
+    if (window.openai && typeof window.openai.setWidgetState === 'function') {
+      window.openai.setWidgetState({modelContent:{selectedDay:day+1,plan:'7 天兴趣探索草案'},privateContent:{day}}).catch(() => {});
+    }
+  }));
+  const initial = window.openai && window.openai.widgetState;
+  apply(initial && initial.privateContent ? initial.privateContent.day : 0);
+  window.addEventListener('openai:set_globals', event => {
+    const state = event.detail && event.detail.globals && event.detail.globals.widgetState;
+    if (state) apply(state.privateContent ? state.privateContent.day : 0);
+  });
+})();
+</script>
