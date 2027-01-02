@@ -1,23 +1,29 @@
-# Seven Days of Interest Exploration
+# Personal Knowledge Base · Seven-Day Exploration
 
-[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/ai-interest-exploration.html)
+[简体中文](README.md) · **English** · [Project page](https://a279679426.github.io/en/ai-interest-exploration.html)
 
-## How can I explore a new interest with a seven-day AI-assisted learning plan?
+## How do I build an Obsidian knowledge base that helps me learn by doing?
 
-Turn a vague interest into seven small experiments. Each day separates what you do, where AI helps and which result to keep.
+Pick an interest and run a small experiment every day. Keep an artifact, a finding and an open question. After a week, turn repeatable steps into a skill card and choose what to try next.
 
-![Knowledge base layout on the closing page](docs/preview.png)
+### Use today’s notes in tomorrow’s practice
+
+Record a 30-second introduction. Mark the sentence that trips you up. Tomorrow, change only that sentence and record it again. Link both versions from the same note so you can compare what actually improved.
+
+![Use today’s notes in tomorrow’s practice](docs/preview.png)
+
+### Start with one note
+
+Open the starter folder as an Obsidian vault. Move selected ideas from the inbox into projects. Track ongoing interests, cite source material, save repeatable methods as skills, link conclusions in a wiki and archive finished projects.
+
+### Ask AI a useful follow-up
+
+Ask Hermes or another assistant to identify one change supported by the two attempts, one uncertain claim and a 20-minute experiment for tomorrow. Review the response before adding it to your notes.
 
 ## Quick start
 
-Open `interest-exploration-plan.html` locally and select a day. The separate summary is at `结尾方案网页/index.html`.
+Obsidian / Markdown
 
-Spend 20 minutes on day one naming three interests. Pick a task you can finish that day, then switch to day two and check what you can reuse.
+[Open the Markdown starter vault](starter/README.md)
 
-## Usage notes
-
-The pages describe a plan and a knowledge-base layout. The assistant and note app need separate setup. The static pages do not write to a local vault.
-
-## Files and resources
-
-[interest-exploration-plan.html](interest-exploration-plan.html) · [结尾方案网页/index.html](%E7%BB%93%E5%B0%BE%E6%96%B9%E6%A1%88%E7%BD%91%E9%A1%B5/index.html)
+Open interest-exploration-plan.html and select a day. The summary in 结尾方案网页/index.html shows the organization. These static pages do not read private files or write notes automatically.
